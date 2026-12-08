@@ -1,0 +1,36 @@
+services:
+  mongodb:
+    image: mongo:9.0
+    container_name: database_lab_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: app_db
+    restart: always
+
+  redis:
+    image: redis:8.10-alpine
+    container_name: database_lab_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --loglevel warning
+    volumes:
+      - redis_data:/data
+    restart: always
+
+  scylla:
+    image: scylladb/scylla:2026.3
+    container_name: database_lab_scylla
+    ports:
+      - "9042:9042"
+    command: --developer-mode 1 --overprovisioned 1 --smp 1 --memory 1G
+    volumes:
+      - scylla_data:/var/lib/scylla
+    restart: always
+
+volumes:
+  mongo_data:
+  redis_data:
+  scylla_data:
