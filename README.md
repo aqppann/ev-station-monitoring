@@ -118,3 +118,29 @@ uvicorn main:app --reload
 ## Стек
 
 Python · FastAPI · MongoDB · Redis · ScyllaDB · Chart.js · Tailwind CSS · Docker
+
+## Скріншоти
+
+### Підняті бази даних
+![docker ps](docs/01-docker-ps.png)
+
+### Дані в базах
+**MongoDB:** колекції `sensors` та `rules`
+![MongoDB](docs/02-mongodb.png) 
+![MongoDB](docs/03-mongodb.png) 
+
+**Redis:** Hash `device:state` і ключ кешу
+![Redis](docs/04-redis.png)
+
+**ScyllaDB:** таблиця `sensor_history`
+![ScyllaDB](docs/05-scylladb.png)
+
+### Інтерфейс
+**1. MongoDB: реєстр сенсорів і правило**
+![UI MongoDB](docs/06-ui-mongodb.png)
+
+**2. Redis: live-стан і `actuator_status`**
+![UI Redis](docs/07-ui-redis.png)
+
+**3. ScyllaDB: графіки, кеш `SCYLLADB_AGGREGATED_MISS`**
+![UI cache miss](docs/08-ui-cache-miss.png)
